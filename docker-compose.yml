@@ -9,8 +9,8 @@ services:
       - "${PROMETHEUS_PORT}:9090"
 
     volumes:
-      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - ./prometheus/data:/prometheus
+    - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    - prometheus-data:/prometheus
 
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
@@ -84,8 +84,8 @@ services:
       TZ: ${TZ}
 
     volumes:
-      - ./grafana/data:/var/lib/grafana
-      - ./grafana/provisioning:/etc/grafana/provisioning
+     - grafana-storage:/var/lib/grafana
+     - ./grafana/provisioning:/etc/grafana/provisioning
 
     depends_on:
       prometheus:
@@ -103,3 +103,7 @@ services:
 networks:
   monitoring:
     driver: bridge
+
+volumes:
+  grafana-storage:
+  prometheus-data:
