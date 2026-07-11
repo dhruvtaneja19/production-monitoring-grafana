@@ -14,10 +14,19 @@ services:
   node-exporter:
     image: prom/node-exporter:latest
     container_name: node-exporter
+
     restart: unless-stopped
 
-    ports:
-      - "9100:9100"
+    pid: host
+
+    command:
+      - "--path.rootfs=/host"
+
+    volumes:
+      - "/:/host:ro,rslave"
+
+    networks:
+      - monitoring
 
   grafana:
     image: grafana/grafana-oss:latest
@@ -32,3 +41,7 @@ services:
 
 volumes:
   grafana-storage:
+
+networks:
+  monitoring:
+    driver: bridge
